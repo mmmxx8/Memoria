@@ -12,6 +12,11 @@ public class InteractableItem : MonoBehaviour
     public bool isFlashDrive = false;
     public bool isPCCase = false;
     public bool isSyringe = false;
+    public bool isRadio = false;
+
+    [Header("References")]
+
+    public RadioInteractable radioScript;
 
     [Header("Syringe Settings")]
     public string targetSceneName = "Operating RoomScene";
@@ -27,6 +32,10 @@ public class InteractableItem : MonoBehaviour
         if (isMicroscope)
         {
             Debug.Log("Microscope logic triggered!");
+        }
+        if (isRadio && radioScript != null)
+        {
+            radioScript.ToggleRadio();
         }
     }
 }
