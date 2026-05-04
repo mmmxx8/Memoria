@@ -290,9 +290,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &59078623 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9e33ab291e8c107468abf3de6c68e3e6, type: 3}
@@ -325,14 +330,19 @@ MonoBehaviour:
   hoverMessage: A Brief Intro to Chemical Reactions
   isTubes: 0
   isMicroscope: 0
-  isSafe: 0
+  isSafe: 1
   isFlashDrive: 0
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 1
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &59078629
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -571,9 +581,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &68976398
 GameObject:
   m_ObjectHideFlags: 0
@@ -709,9 +724,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &68976404
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -808,9 +828,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &120714194
 GameObject:
   m_ObjectHideFlags: 0
@@ -947,9 +972,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &135636803
 GameObject:
   m_ObjectHideFlags: 0
@@ -1431,9 +1461,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &222758996 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8693337998872116099, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -1478,7 +1513,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1.3826253, y: 2.764058, z: 1.3944502}
   m_Center: {x: -0.11122796, y: 0, z: 1.13085374e-10}
@@ -1502,9 +1537,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &272943903 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3576181728149348387, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -1559,9 +1599,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &290848839
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2311,11 +2356,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8693337998872116099, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8693337998872116099, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
       propertyPath: m_TagString
-      value: Interactable
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -3021,9 +3066,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &384166950 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9e33ab291e8c107468abf3de6c68e3e6, type: 3}
@@ -3061,9 +3111,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 1
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &384166956
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3247,6 +3302,88 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1303789313}
   m_SourcePrefab: {fileID: 100100000, guid: 890329a900d4cb64fbba39ce0980c588, type: 3}
+--- !u!1 &413400649
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 413400650}
+  - component: {fileID: 413400651}
+  - component: {fileID: 413400652}
+  m_Layer: 6
+  m_Name: Slot3
+  m_TagString: Interactable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &413400650
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413400649}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5657735, y: -0.42414662, z: -0.42414662, w: 0.5657735}
+  m_LocalPosition: {x: -0.582, y: -2.286, z: -1.858}
+  m_LocalScale: {x: 1.218506, y: 1.5934873, z: 1.434991}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 270, y: 106.284, z: 180}
+--- !u!114 &413400651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413400649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fc7f7d49a4b804994be1651816767d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  hoverMessage: 
+  isTubes: 0
+  isMicroscope: 0
+  isSafe: 0
+  isFlashDrive: 0
+  isPCCase: 0
+  isSyringe: 0
+  isRadio: 0
+  isBook: 0
+  isBookSlot: 1
+  currentOccupantSlot: {fileID: 0}
+  radioScript: {fileID: 0}
+  targetSceneName: Operating RoomScene
+  isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
+--- !u!65 &413400652
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413400649}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0412278, y: 0.4079886, z: 1}
+  m_Center: {x: 0.020613495, y: -0.29600486, z: 0}
 --- !u!1 &421371482
 GameObject:
   m_ObjectHideFlags: 0
@@ -3970,6 +4107,88 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -198.426, z: 0}
+--- !u!1 &563190004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 563190005}
+  - component: {fileID: 563190006}
+  - component: {fileID: 563190007}
+  m_Layer: 6
+  m_Name: Slot1
+  m_TagString: Interactable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &563190005
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563190004}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5657735, y: -0.42414662, z: -0.42414662, w: 0.5657735}
+  m_LocalPosition: {x: -0.326, y: -2.286, z: -1.932}
+  m_LocalScale: {x: 1.218506, y: 1.5934873, z: 1.434991}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 270, y: 106.284, z: 180}
+--- !u!114 &563190006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563190004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fc7f7d49a4b804994be1651816767d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  hoverMessage: A small bookshelf has a few missing books and emanates a warm light...
+  isTubes: 0
+  isMicroscope: 0
+  isSafe: 0
+  isFlashDrive: 0
+  isPCCase: 0
+  isSyringe: 0
+  isRadio: 0
+  isBook: 0
+  isBookSlot: 1
+  currentOccupantSlot: {fileID: 0}
+  radioScript: {fileID: 0}
+  targetSceneName: Operating RoomScene
+  isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
+--- !u!65 &563190007
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563190004}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0.11796252, z: 1}
+  m_Center: {x: 0.20703372, y: 0.11925736, z: 0}
 --- !u!1001 &577696601
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4500,7 +4719,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 2.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1021444490}
   m_Father: {fileID: 1237024490}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &658795617
@@ -4618,10 +4838,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876544223939a384683004efca5cc6f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  player: {fileID: 0}
-  holdPos: {fileID: 0}
-  throwForce: 500
-  pickUpRange: 5
+  holdPoint: {fileID: 1021444490}
+  destinationPoint: {fileID: 563190005}
+  travelSpeed: 5
 --- !u!1 &693265072 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4785467196501716811, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -4670,9 +4889,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &700539715 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5032742144744883234, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -4743,9 +4967,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &760407933
 GameObject:
   m_ObjectHideFlags: 0
@@ -4882,9 +5111,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &774685852 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5217259197867112028, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -4931,9 +5165,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &775047893 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9e33ab291e8c107468abf3de6c68e3e6, type: 3}
@@ -4971,9 +5210,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 1
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &775047899
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5313,6 +5557,58 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -5645937942226959685, guid: a790f4a75dacd4c44b05cba213322ce2, type: 3}
+--- !u!1 &859694962
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 859694964}
+  - component: {fileID: 859694963}
+  m_Layer: 0
+  m_Name: PuzzleManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &859694963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859694962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50a57f290302e3242b967cc70a482cd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BookPuzzleManager
+  slots:
+  - {fileID: 563190005}
+  - {fileID: 1139645734}
+  - {fileID: 413400650}
+  correctOrder:
+  - boook
+  - boook (2)
+  - boook (1)
+--- !u!4 &859694964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859694962}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.79504, y: -2.78316, z: -1.83752}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &862043116
 GameObject:
   m_ObjectHideFlags: 0
@@ -5671,9 +5967,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &911985914
 GameObject:
   m_ObjectHideFlags: 0
@@ -5834,9 +6135,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &938484558 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6190008038790787698, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -6070,6 +6376,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 990421998}
   m_Mesh: {fileID: -2563503517647939310, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
+--- !u!1 &1021444489
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1021444490}
+  m_Layer: 6
+  m_Name: HoldPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1021444490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021444489}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.45451948, y: -0.54167527, z: -0.54167527, w: -0.45451948}
+  m_LocalPosition: {x: 0.085, y: 0, z: 0.724}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 658795616}
+  m_LocalEulerAnglesHint: {x: 270, y: 90, z: 10}
 --- !u!1 &1027198245 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6570343713767093718, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -6116,9 +6453,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1035225972 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4142167132340537226, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -6295,7 +6637,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.23563448, y: 2.3545816, z: 1.1344842}
   m_Center: {x: 1.769328, y: 0.59650517, z: -3.648815}
@@ -6319,9 +6661,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1112591078 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 687928626550740481, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -6439,6 +6786,88 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1115218377}
   m_Mesh: {fileID: -5053040627096662006, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
+--- !u!1 &1139645733
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1139645734}
+  - component: {fileID: 1139645735}
+  - component: {fileID: 1139645736}
+  m_Layer: 6
+  m_Name: Slot2
+  m_TagString: Interactable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1139645734
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139645733}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5657735, y: -0.42414662, z: -0.42414662, w: 0.5657735}
+  m_LocalPosition: {x: -0.452, y: -2.286, z: -1.896}
+  m_LocalScale: {x: 1.218506, y: 1.5934873, z: 1.434991}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 270, y: 106.284, z: 180}
+--- !u!114 &1139645735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139645733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fc7f7d49a4b804994be1651816767d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  hoverMessage: 
+  isTubes: 0
+  isMicroscope: 0
+  isSafe: 0
+  isFlashDrive: 0
+  isPCCase: 0
+  isSyringe: 0
+  isRadio: 0
+  isBook: 0
+  isBookSlot: 1
+  currentOccupantSlot: {fileID: 0}
+  radioScript: {fileID: 0}
+  targetSceneName: Operating RoomScene
+  isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
+--- !u!65 &1139645736
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139645733}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0.2058542, z: 1}
+  m_Center: {x: -1.6574325e-11, y: 0.0017175607, z: 0}
 --- !u!1 &1147373855 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4639135735218193036, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -6653,9 +7082,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1160661604
 GameObject:
   m_ObjectHideFlags: 0
@@ -7000,9 +7434,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &1254959970
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7685,9 +8124,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &1326477332
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8550,9 +8994,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1548704032
 GameObject:
   m_ObjectHideFlags: 0
@@ -9365,9 +9814,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1001 &1755003423
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9599,9 +10053,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1798197252 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1350581630730352047, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -9744,9 +10203,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1813415470
 GameObject:
   m_ObjectHideFlags: 0
@@ -10088,9 +10552,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1856033178
 GameObject:
   m_ObjectHideFlags: 0
@@ -10379,9 +10848,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 1
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 1929036445}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &1929036442
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11495,9 +11969,14 @@ MonoBehaviour:
   isPCCase: 0
   isSyringe: 0
   isRadio: 0
+  isBook: 0
+  isBookSlot: 0
+  currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
   isLibrarySyringe: 0
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &2097348049 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8928697273956154421, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -11708,6 +12187,9 @@ MeshFilter:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 563190005}
+  - {fileID: 1139645734}
+  - {fileID: 413400650}
   - {fileID: 1966694433}
   - {fileID: 333912372}
   - {fileID: 409323636}
@@ -11735,3 +12217,4 @@ SceneRoots:
   - {fileID: 1806014763}
   - {fileID: 1353513194}
   - {fileID: 1326477329}
+  - {fileID: 859694964}

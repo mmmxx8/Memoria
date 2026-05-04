@@ -13,6 +13,11 @@ public class InteractableItem : MonoBehaviour
     public bool isPCCase = false;
     public bool isSyringe = false;
     public bool isRadio = false;
+    public bool isBook = false;
+    public bool isBookSlot = false;
+
+    [HideInInspector]
+    public InteractableItem currentOccupantSlot;
 
     [Header("References")]
 
@@ -20,7 +25,21 @@ public class InteractableItem : MonoBehaviour
 
     [Header("Syringe Settings")]
     public string targetSceneName = "Operating RoomScene";
-    public bool isLibrarySyringe = false; 
+    public bool isLibrarySyringe = false;
+
+    // Add these to your InteractableItem script
+    [Header("Book Reset Settings")]
+    public Vector3 originalPosition;
+    public Quaternion originalRotation;
+
+    void Awake()
+    {
+        if (isBook)
+        {
+            originalPosition = transform.position;
+            originalRotation = transform.rotation;
+        }
+    }
 
     public void OnInteract()
     {
