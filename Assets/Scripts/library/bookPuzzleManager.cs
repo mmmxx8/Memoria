@@ -5,6 +5,9 @@ public class BookPuzzleManager : MonoBehaviour
 {
     public static BookPuzzleManager Instance;
 
+    [Header("Success Rewards")]
+    public GameObject prizeBook;
+
     [Header("Puzzle Configuration")]
     public List<Transform> slots; // Assign Slot1, Slot2, Slot3 in Inspector
     public List<string> correctOrder = new List<string> { "boook", "boook (2)", "boook (1)" };
@@ -60,7 +63,11 @@ public class BookPuzzleManager : MonoBehaviour
 
         if (isCorrect)
         {
-            if (UIManager.Instance != null) UIManager.Instance.ShowMessage("You hear something click open...");
+            if (UIManager.Instance != null) UIManager.Instance.ShowMessage("You hear a sound to your left...");
+            if (prizeBook != null)
+            {
+                prizeBook.SetActive(true);
+            }
         }
         else
         {

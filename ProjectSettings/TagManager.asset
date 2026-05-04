@@ -7,7 +7,6 @@ TagManager:
   - Tubes
   - Syringe
   - Interactable
-  - canPickUp
   layers:
   - Default
   - TransparentFX
