@@ -15,6 +15,7 @@ public class InteractableItem : MonoBehaviour
     public bool isRadio = false;
     public bool isBook = false;
     public bool isBookSlot = false;
+    public bool isPrizeBook = false;
 
     [HideInInspector]
     public InteractableItem currentOccupantSlot;

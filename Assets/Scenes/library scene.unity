@@ -292,6 +292,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -337,6 +338,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 1
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -583,6 +585,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -726,6 +729,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -830,6 +834,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -974,6 +979,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -1590,6 +1596,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -1666,6 +1673,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -1728,6 +1736,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -1855,6 +1864,32 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -5645937942226959685, guid: ead1d0f0ff128d141a3d9ebffac1ddf6, type: 3}
+--- !u!1 &300963634 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: ce794f42d5fa6fe46b2671a5b1a0ad26, type: 3}
+  m_PrefabInstance: {fileID: 634715526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &300963636
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300963634}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.9225706, y: 1.3241408, z: 2.1151521}
+  m_Center: {x: -1.9828281, y: -0.08101533, z: 1.1396521}
 --- !u!1 &320080553
 GameObject:
   m_ObjectHideFlags: 0
@@ -2548,11 +2583,11 @@ PrefabInstance:
       insertIndex: 24
       addedObject: {fileID: 1856033179}
     - targetCorrespondingSourceObject: {fileID: 1366278540751589237, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
-      insertIndex: 35
-      addedObject: {fileID: 10199275}
-    - targetCorrespondingSourceObject: {fileID: -7220947035211692030, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
-      insertIndex: 1
+      insertIndex: 27
       addedObject: {fileID: 1569715654}
+    - targetCorrespondingSourceObject: {fileID: 1366278540751589237, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
+      insertIndex: 36
+      addedObject: {fileID: 10199275}
     - targetCorrespondingSourceObject: {fileID: 5209907537723174232, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
       insertIndex: 1
       addedObject: {fileID: 1318267739}
@@ -3215,6 +3250,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -3260,6 +3296,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 1
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -3287,6 +3324,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.05147607, y: 0.009121115, z: 0.06936269}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &387822148 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6902335117814287928, guid: a790f4a75dacd4c44b05cba213322ce2, type: 3}
+  m_PrefabInstance: {fileID: 577696601}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &387822152
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387822148}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 51.396027, y: 15.8059, z: 79.86875}
+  m_Center: {x: -0.017318726, y: -6.435324, z: 39.934383}
 --- !u!1 &408723034
 GameObject:
   m_ObjectHideFlags: 0
@@ -4227,6 +4290,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 1
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -4321,7 +4385,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6902335117814287928, guid: a790f4a75dacd4c44b05cba213322ce2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 387822152}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: a790f4a75dacd4c44b05cba213322ce2, type: 3}
 --- !u!1 &579857529
 GameObject:
@@ -4660,7 +4727,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: ce794f42d5fa6fe46b2671a5b1a0ad26, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 300963636}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: ce794f42d5fa6fe46b2671a5b1a0ad26, type: 3}
 --- !u!1 &635865111
 GameObject:
@@ -4956,6 +5026,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -5034,6 +5105,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -5178,6 +5250,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -5232,6 +5305,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -5277,6 +5351,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 1
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -5620,7 +5695,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6902335117814287928, guid: a790f4a75dacd4c44b05cba213322ce2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1493194556}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: a790f4a75dacd4c44b05cba213322ce2, type: 3}
 --- !u!1 &859694962
 GameObject:
@@ -6035,6 +6113,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -6203,6 +6282,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -6534,6 +6614,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 1
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -6603,6 +6684,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -6811,6 +6893,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -6989,6 +7072,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 1
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -7232,6 +7316,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -7584,6 +7669,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -7817,11 +7903,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7, y: 1, z: 0.7}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!4 &1290569712 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -7220947035211692030, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
-  m_PrefabInstance: {fileID: 333912372}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1300824191
 GameObject:
   m_ObjectHideFlags: 0
@@ -8274,6 +8355,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -9091,6 +9173,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1472749685}
   m_CullTransparentMesh: 1
+--- !u!1 &1493194552 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6902335117814287928, guid: a790f4a75dacd4c44b05cba213322ce2, type: 3}
+  m_PrefabInstance: {fileID: 843185563}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1493194556
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493194552}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 51.396027, y: 15.8059, z: 79.86875}
+  m_Center: {x: -0.017318726, y: -6.435309, z: 39.934383}
 --- !u!1 &1529353661 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6726199872132010112, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
@@ -9144,6 +9252,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -9222,6 +9331,7 @@ GameObject:
   - component: {fileID: 1569715654}
   - component: {fileID: 1569715656}
   - component: {fileID: 1569715655}
+  - component: {fileID: 1569715657}
   m_Layer: 0
   m_Name: Cube.023 (1)
   m_TagString: Untagged
@@ -9237,12 +9347,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1569715653}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.10452837, z: 0, w: 0.9945219}
-  m_LocalPosition: {x: -5.814, y: 0.00829299, z: 3.501}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: 0.005852282, z: -0, w: 0.9999829}
+  m_LocalPosition: {x: -8.7224, y: -0.7539137, z: 5.5289226}
+  m_LocalScale: {x: 1.177691, y: 1.1776909, z: 1.177691}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1290569712}
+  m_Father: {fileID: 290974264}
   m_LocalEulerAnglesHint: {x: 0, y: -12, z: 0}
 --- !u!23 &1569715655
 MeshRenderer:
@@ -9301,6 +9411,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1569715653}
   m_Mesh: {fileID: 3815119862691767489, guid: 300a9e65f9f75184eb9c27ea135b6bd8, type: 3}
+--- !u!65 &1569715657
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569715653}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5546123, y: 0.973704, z: 0.6685404}
+  m_Center: {x: -0.0000009238943, y: -0.008292989, z: -0.0119640995}
 --- !u!1 &1577279960
 GameObject:
   m_ObjectHideFlags: 0
@@ -9964,6 +10095,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -10181,9 +10313,10 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 1
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
-  targetSceneName: Operating RoomScene
+  targetSceneName: First Scene
   isLibrarySyringe: 0
   originalPosition: {x: 0, y: 0, z: 0}
   originalRotation: {x: 0, y: 0, z: 0, w: 0}
@@ -10367,6 +10500,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -10517,6 +10651,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -10866,6 +11001,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
@@ -11162,6 +11298,7 @@ MonoBehaviour:
   isRadio: 1
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 1929036445}
   targetSceneName: Operating RoomScene
@@ -12283,6 +12420,7 @@ MonoBehaviour:
   isRadio: 0
   isBook: 0
   isBookSlot: 0
+  isPrizeBook: 0
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   targetSceneName: Operating RoomScene
