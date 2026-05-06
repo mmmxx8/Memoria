@@ -16,19 +16,19 @@ public class InteractableItem : MonoBehaviour
     public bool isBook = false;
     public bool isBookSlot = false;
     public bool isPrizeBook = false;
+    public bool isBoard = false;
 
     [HideInInspector]
     public InteractableItem currentOccupantSlot;
 
     [Header("References")]
-
     public RadioInteractable radioScript;
+    public ClassRoomClue boardClueScript;
 
     [Header("Syringe Settings")]
     public string targetSceneName = "Operating RoomScene";
     public bool isLibrarySyringe = false;
 
-    // Add these to your InteractableItem script
     [Header("Book Reset Settings")]
     public Vector3 originalPosition;
     public Quaternion originalRotation;
@@ -53,6 +53,7 @@ public class InteractableItem : MonoBehaviour
         {
             Debug.Log("Microscope logic triggered!");
         }
+
         if (isRadio && radioScript != null)
         {
             radioScript.ToggleRadio();

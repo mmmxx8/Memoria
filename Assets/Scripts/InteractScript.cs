@@ -6,9 +6,9 @@ using System.Collections;
 public class InteractionScript : MonoBehaviour
 {
     public static bool hasCompletedOperatingRoom = false;
-    public static bool hasCompletedLibrary = false; 
+    public static bool hasCompletedLibrary = false;
 
-    public float normalInteractRange = 1.0f;
+    public float normalInteractRange = 3.0f;
     public float flashDriveInteractRange = 3.0f;
     public LayerMask interactableLayer;
     public Image crosshair;
@@ -84,7 +84,7 @@ public class InteractionScript : MonoBehaviour
                         StartCoroutine(ReturnToLabAfterDelay(3f));
                         return;
                     }
-                    if (currentlyHeldBook != null && item.isBookSlot)
+                    else if (currentlyHeldBook != null && item.isBookSlot)
                     {
                         StartCoroutine(AnimateBook(currentlyHeldBook, hit.transform, false));
                         currentlyHeldBook = null;
@@ -97,6 +97,17 @@ public class InteractionScript : MonoBehaviour
                     else if (item.isPCCase && hasFlashDrive)
                     {
                         hitObject.GetComponent<PCCaseController>()?.InsertFlashDrive();
+                    }
+                    else if (item.isBoard)
+                    {
+                        if (GameManager.Instance != null && GameManager.Instance.IsGameEnded()) return;
+
+                        if (item.boardClueScript != null)
+                        {
+                            item.boardClueScript.OpenPuzzle();
+                            Cursor.lockState = CursorLockMode.None;
+                            Cursor.visible = true;
+                        }
                     }
                     else if (!item.isPCCase) { item.OnInteract(); }
                 }
@@ -184,6 +195,7 @@ public class InteractionScript : MonoBehaviour
             lastHoveredObject = null;
         }
     }
+
     IEnumerator ReturnToLabAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);

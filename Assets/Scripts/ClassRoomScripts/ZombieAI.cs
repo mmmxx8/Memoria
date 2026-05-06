@@ -1,15 +1,19 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class ZombieAI : MonoBehaviour
 {
     public Transform player;
-
-    public float speed = 95f;
     public float attackDistance = 2f;
-
     public Animator animator;
 
     private bool hasAttacked = false;
+    private NavMeshAgent agent;
+
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+    }
 
     void Update()
     {
@@ -19,209 +23,63 @@ public class ZombieAI : MonoBehaviour
             return;
         }
 
+        if (hasAttacked) return;
+
         if (player == null) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
 
         if (distance > attackDistance)
         {
-            animator.SetBool("isWalking", true);
-
-            MoveOnGround();
-            RotateTowardsPlayer();
+            animator.SetBool("IsWalking", true);
+            agent.isStopped = false;
+            agent.SetDestination(player.position);
         }
         else
         {
-            animator.SetBool("isWalking", false);
+            animator.SetBool("IsWalking", false);
+            agent.isStopped = true;
             Attack();
-        }
-    }
-
-    void MoveOnGround()
-    {
-        Vector3 target = player.position;
-
-        // 🚨 LOCK Y AXIS
-        target.y = transform.position.y;
-
-        transform.position = Vector3.MoveTowards(
-            transform.position,
-            target,
-            speed * Time.deltaTime
-        );
-    }
-
-    void RotateTowardsPlayer()
-    {
-        Vector3 direction = player.position - transform.position;
-        direction.y = 0;
-
-        if (direction != Vector3.zero)
-        {
-            Quaternion rotation = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation,
-                rotation,
-                Time.deltaTime * 5f
-            );
         }
     }
 
     void Attack()
     {
         if (hasAttacked) return;
-
         hasAttacked = true;
 
-        animator.SetTrigger("attack");
+        animator.SetTrigger("Attack");
 
-        GameManager.Instance.LoseGame();
+        if (player != null)
+        {
+            //// stop sounds after 2 sec (in attack)
+            Invoke(nameof(StopAllSounds), 2f);
+
+            TempPlayerMove moveScript = player.GetComponent<TempPlayerMove>();
+            if (moveScript != null)
+            {
+                moveScript.enabled = false;
+            }
+
+            CharacterController cc = player.GetComponent<CharacterController>();
+            if (cc != null)
+            {
+                cc.enabled = false;
+            }
+        }
+
+        ClassRoomClue clue = FindObjectOfType<ClassRoomClue>();
+        if (clue != null)
+        {
+            clue.ShowTimeEndedLose();
+        }
+    }
+    void StopAllSounds()
+    {
+        AudioSource[] allSounds = FindObjectsOfType<AudioSource>();
+        foreach (AudioSource s in allSounds)
+        {
+            s.Stop();
+        }
     }
 }
-
-// using UnityEngine;
-
-// public class ZombieAI : MonoBehaviour
-// {
-//     public Transform player;
-
-//     [Header("Movement")]
-//     public float speed = 95f; // MUST be > camera speed (80)
-
-//     [Header("Attack")]
-//     public float attackDistance = 2f;
-
-//     [Header("References")]
-//     public Animator animator;
-
-//     private bool hasAttacked = false;
-
-//     void Update()
-//     {
-//         if (!GameManager.Instance.IsGameEnded())
-//         {
-//             gameObject.SetActive(false);
-//             return;
-//         }
-
-//         if (player == null) return;
-
-//         float distance = Vector3.Distance(transform.position, player.position);
-
-//         // 🟢 CHASE STATE
-//         if (distance > attackDistance)
-//         {
-//             animator.SetBool("isWalking", true);
-
-//             transform.position = Vector3.MoveTowards(
-//                 transform.position,
-//                 player.position,
-//                 speed * Time.deltaTime
-//             );
-//         }
-//         // 🔴 ATTACK STATE
-//         else
-//         {
-//             animator.SetBool("isWalking", false);
-//             AttackPlayer();
-//         }
-//     }
-
-//     void AttackPlayer()
-//     {
-//         if (hasAttacked) return;
-
-//         hasAttacked = true;
-
-//         animator.SetTrigger("attack");
-
-//         // show wrong panel + lose game
-//         GameManager.Instance.LoseGame();
-//     }
-// }
-
-
-// // using UnityEngine;
-// // using UnityEngine.AI;
-
-// // public class ZombieAI : MonoBehaviour
-// // {
-// //     [Header("Settings")]
-// //     public float attackRange = 2f;
-// //     public float catchRange = 1.5f;
-
-// //     [Header("References")]
-// //     public GameObject wrongPanel;
-
-// //     private Transform player;
-// //     private NavMeshAgent agent;
-// //     private Animator animator;
-// //     private bool isActive = false;
-// //     private bool hasCaught = false;
-
-// //     void Start()
-// //     {
-// //         player = Camera.main.transform;
-// //         agent = GetComponent<NavMeshAgent>();
-// //         animator = GetComponent<Animator>();
-
-// //         SetZombieVisible(false);
-// //         agent.enabled = false;
-// //     }
-
-// //     void Update()
-// //     {
-// //         if (!isActive || hasCaught) return;
-
-// //         float distance = Vector3.Distance(transform.position, player.position);
-
-// //         if (distance > attackRange)
-// //         {
-// //             agent.SetDestination(player.position);
-// //             animator.SetBool("isAttacking", false);
-// //         }
-// //         else if (distance <= catchRange)
-// //         {
-// //             CatchPlayer();
-// //         }
-// //         else
-// //         {
-// //             agent.ResetPath();
-// //             animator.SetBool("isAttacking", true);
-// //         }
-// //     }
-
-// //     public void ActivateZombie()
-// //     {
-// //         isActive = true;
-// //         SetZombieVisible(true);
-// //         agent.enabled = true;
-// //         animator.SetBool("isAttacking", false);
-// //     }
-
-// //     void CatchPlayer()
-// //     {
-// //         hasCaught = true;
-// //         agent.ResetPath();
-// //         animator.SetBool("isAttacking", true);
-
-// //         if (wrongPanel != null)
-// //             wrongPanel.SetActive(true);
-// //     }
-
-// //     void SetZombieVisible(bool visible)
-// //     {
-// //         Renderer[] renderers = GetComponentsInChildren<Renderer>();
-// //         foreach (Renderer r in renderers)
-// //             r.enabled = visible;
-// //     }
-
-// //     void OnDrawGizmosSelected()
-// //     {
-// //         Gizmos.color = Color.red;
-// //         Gizmos.DrawWireSphere(transform.position, attackRange);
-// //         Gizmos.color = Color.yellow;
-// //         Gizmos.DrawWireSphere(transform.position, catchRange);
-// //     }
-// // }
-
