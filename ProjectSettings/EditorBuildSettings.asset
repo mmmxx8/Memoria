@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Operating RoomScene.unity
     guid: f53c639c011618c41887ac25ae86e775
   - enabled: 1
+    path: Assets/Scenes/classroom.unity
+    guid: 0c0712a1478fb604aa785777f205f878
+  - enabled: 1
     path: Assets/Scenes/library scene.unity
     guid: 29fe5f7af3526d148b392686ade58548
   - enabled: 1

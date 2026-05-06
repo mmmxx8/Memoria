@@ -5525,7 +5525,7 @@ MonoBehaviour:
   isSafe: 0
   isFlashDrive: 0
   isPCCase: 0
-  isSyringe: 0
+  isSyringe: 1
   isRadio: 0
   isBook: 0
   isBookSlot: 0
@@ -5534,8 +5534,8 @@ MonoBehaviour:
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   boardClueScript: {fileID: 0}
-  targetSceneName: 
-  isLibrarySyringe: 0
+  targetSceneName: library scene
+  isLibrarySyringe: 1
   originalPosition: {x: 0, y: 0, z: 0}
   originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1001 &1041361361
@@ -6251,7 +6251,7 @@ MonoBehaviour:
   isSafe: 0
   isFlashDrive: 0
   isPCCase: 0
-  isSyringe: 0
+  isSyringe: 1
   isRadio: 0
   isBook: 0
   isBookSlot: 0
@@ -6260,8 +6260,8 @@ MonoBehaviour:
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   boardClueScript: {fileID: 0}
-  targetSceneName: 
-  isLibrarySyringe: 0
+  targetSceneName: library scene
+  isLibrarySyringe: 1
   originalPosition: {x: 0, y: 0, z: 0}
   originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1337952493
@@ -8036,8 +8036,8 @@ MonoBehaviour:
   currentOccupantSlot: {fileID: 0}
   radioScript: {fileID: 0}
   boardClueScript: {fileID: 0}
-  targetSceneName: library scene
-  isLibrarySyringe: 1
+  targetSceneName: classroom
+  isLibrarySyringe: 0
   originalPosition: {x: 0, y: 0, z: 0}
   originalRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1660057539 &9223372036854775807

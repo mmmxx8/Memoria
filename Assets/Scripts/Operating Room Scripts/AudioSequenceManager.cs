@@ -18,8 +18,9 @@ public class AudioSequenceManager : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-       
-        InteractionScript.hasCompletedOperatingRoom = true;
+
+        PlayerPrefs.SetInt("SurgeryStatus", 1);
+        PlayerPrefs.Save();
 
         if (SceneTransitionManager.Instance != null)
         {
@@ -28,6 +29,7 @@ public class AudioSequenceManager : MonoBehaviour
         else
         {
             Debug.LogError("SceneTransitionManager not found! Make sure you started from the Lab scene.");
+            UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneName);
         }
     }
 }

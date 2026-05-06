@@ -36,7 +36,8 @@ public class GameManager : MonoBehaviour
         {
             board.enabled = false;
         }
-
+        PlayerPrefs.SetInt("ClassroomStatus", 1);
+        PlayerPrefs.Save();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -56,7 +57,8 @@ public class GameManager : MonoBehaviour
 
         if (zombie != null)
             zombie.SetActive(true);
-
+        PlayerPrefs.SetInt("ClassroomStatus", -1); // -1 = Lose
+        PlayerPrefs.Save();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 

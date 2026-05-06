@@ -21,10 +21,10 @@ public class ClassRoomClue : MonoBehaviour
     public void SubmitAnswer()
     {
         if (GameManager.Instance.IsGameEnded()) return;
-
+        string cleanText = inputField.text.Replace("\u200B", "").Trim();
         int answer;
 
-        if (!int.TryParse(inputField.text, out answer))
+        if (!int.TryParse(cleanText, out answer))
         {
             ShowTryAgain();
             return;
@@ -32,10 +32,12 @@ public class ClassRoomClue : MonoBehaviour
 
         if (answer == correctAnswer)
         {
+            Debug.Log("Correct!");
             ShowCorrect();
         }
         else
         {
+            Debug.Log("Wrong Number! Try Again.");
             ShowTryAgain();
         }
     }

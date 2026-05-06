@@ -1534,9 +1534,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 322533137}
-        m_TargetAssemblyTypeName: ClassRoomClue, Assembly-CSharp
-        m_MethodName: SubmitAnswer
+      - m_Target: {fileID: 2048624453}
+        m_TargetAssemblyTypeName: BackToLab, Assembly-CSharp
+        m_MethodName: LoadLabScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1876,7 +1876,7 @@ MonoBehaviour:
   inputField: {fileID: 955330838}
   correctAnswer: 20
   puzzlePanel: {fileID: 662570875}
-  correctPanel: {fileID: 2048624448}
+  correctPanel: {fileID: 1891736320}
   wrongPanel: {fileID: 301123426}
   tryAgainPanel: {fileID: 1811103606}
 --- !u!4 &322533138
@@ -2219,7 +2219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c7d865b54d03446a455321e0a4b29a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
-  timeRemaining: 5
+  timeRemaining: 60
   speed: 1
   timerText: {fileID: 3543972}
   redOverlay: {fileID: 1967842553}
@@ -7051,6 +7051,7 @@ GameObject:
   - component: {fileID: 2048624451}
   - component: {fileID: 2048624450}
   - component: {fileID: 2048624449}
+  - component: {fileID: 2048624453}
   m_Layer: 5
   m_Name: CanvasCorrect
   m_TagString: Untagged
@@ -7142,6 +7143,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &2048624453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2048624448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22d68bd17b5d1454e81b75175adc254d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackToLab
 --- !u!1 &2066285782 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5122509520655910596, guid: 67bd9fbc792a0d14891c2bf52fc4c881, type: 3}

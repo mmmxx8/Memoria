@@ -5,9 +5,6 @@ using System.Collections;
 
 public class InteractionScript : MonoBehaviour
 {
-    public static bool hasCompletedOperatingRoom = false;
-    public static bool hasCompletedLibrary = false;
-
     public float normalInteractRange = 3.0f;
     public float flashDriveInteractRange = 3.0f;
     public LayerMask interactableLayer;
@@ -25,19 +22,35 @@ public class InteractionScript : MonoBehaviour
         cam = GetComponentInChildren<Camera>() ?? Camera.main;
         if (crosshair != null) crosshair.color = normalColor;
 
+        bool didFinishSurgery = PlayerPrefs.GetInt("SurgeryStatus", 0) == 1;
+        int classroomStatus = PlayerPrefs.GetInt("ClassroomStatus", 0);
+        bool didFinishLibrary = PlayerPrefs.GetInt("LibraryStatus", 0) == 1;
+
         InteractableItem[] allItems = FindObjectsOfType<InteractableItem>();
         foreach (InteractableItem item in allItems)
         {
             if (item.isSyringe)
             {
-                if (hasCompletedOperatingRoom && item.targetSceneName == "Operating RoomScene")
+                if (PlayerPrefs.GetInt(item.gameObject.name + "_Consumed", 0) == 1)
                 {
                     item.gameObject.SetActive(false);
+                    continue;
                 }
-                if (hasCompletedLibrary && item.targetSceneName == "library scene")
+
+                if (didFinishLibrary)
                 {
                     item.gameObject.SetActive(false);
+                    continue;
                 }
+
+                if (didFinishSurgery && item.targetSceneName == "Operating RoomScene")
+                    item.gameObject.SetActive(false);
+
+                if (classroomStatus != 0 && item.targetSceneName == "classroom")
+                    item.gameObject.SetActive(false);
+
+                if (didFinishLibrary && item.targetSceneName == "library scene")
+                    item.gameObject.SetActive(false);
             }
         }
     }
@@ -46,7 +59,6 @@ public class InteractionScript : MonoBehaviour
     {
         if (cam == null) return;
 
-        // Reset Logic
         if (Keyboard.current.rKey.wasPressedThisFrame && BookPuzzleManager.Instance.HasPlacedBooks())
         {
             BookPuzzleManager.Instance.ResetPuzzle();
@@ -79,8 +91,7 @@ public class InteractionScript : MonoBehaviour
                         if (UIManager.Instance != null)
                             UIManager.Instance.ShowMessage("The last digit of the password is 4...");
 
-                        InteractionScript.hasCompletedLibrary = true;
-
+                        PlayerPrefs.SetInt("LibraryStatus", 1);
                         StartCoroutine(ReturnToLabAfterDelay(3f));
                         return;
                     }
@@ -123,22 +134,62 @@ public class InteractionScript : MonoBehaviour
 
     void HandleSyringe(InteractableItem item, GameObject hitObject)
     {
-        if (item.targetSceneName == "library scene" && !hasCompletedOperatingRoom)
+        bool didFinishSurgery = PlayerPrefs.GetInt("SurgeryStatus", 0) == 1;
+        int classroomStatus = PlayerPrefs.GetInt("ClassroomStatus", 0);
+        bool didFinishLibrary = PlayerPrefs.GetInt("LibraryStatus", 0) == 1;
+
+        if (didFinishLibrary) return;
+
+        string sceneToLoad = item.targetSceneName;
+
+        if (string.IsNullOrEmpty(sceneToLoad))
         {
-            if (UIManager.Instance != null) UIManager.Instance.ShowMessage("I need to remember the operation first...");
-            return;
+            if (!didFinishSurgery) sceneToLoad = "Operating RoomScene";
+            else if (classroomStatus <= 0) sceneToLoad = "classroom";
+            else sceneToLoad = "library scene";
         }
 
-        if (item.targetSceneName != "Operating RoomScene" && item.targetSceneName != "library scene" && !hasCompletedLibrary)
+        if (sceneToLoad == "classroom")
         {
-            if (UIManager.Instance != null) UIManager.Instance.ShowMessage("I need to explore the library first...");
-            return;
+            if (!didFinishSurgery)
+            {
+                if (UIManager.Instance != null) UIManager.Instance.ShowMessage("I need to remember the operation first...");
+                return;
+            }
         }
+
+        if (sceneToLoad == "library scene")
+        {
+            if (!didFinishSurgery)
+            {
+                if (UIManager.Instance != null) UIManager.Instance.ShowMessage("I need to remember the operation first...");
+                return;
+            }
+
+            if (classroomStatus == 0)
+            {
+                if (UIManager.Instance != null) UIManager.Instance.ShowMessage("I need to attend the class first...");
+                return;
+            }
+
+            if (classroomStatus == -1)
+            {
+                if (UIManager.Instance != null) UIManager.Instance.ShowMessage("Memory incomplete... Retrying class.");
+                sceneToLoad = "classroom";
+            }
+        }
+
+        PlayerPrefs.SetInt(hitObject.name + "_Consumed", 1);
+        PlayerPrefs.Save();
 
         hitObject.SetActive(false);
         OnHoverExit();
         FindObjectOfType<TempPlayerMove>()?.SavePlayerState();
-        SceneTransitionManager.Instance?.StartTransition(item.targetSceneName);
+
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.StartTransition(sceneToLoad);
+        else
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneToLoad);
     }
 
     IEnumerator AnimateBook(GameObject book, Transform target, bool isPickingUp)
