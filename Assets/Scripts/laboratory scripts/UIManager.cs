@@ -19,33 +19,8 @@ public class UIManager : MonoBehaviour
 
     public void SetRadioSubtitle(string text)
     {
-        if (radioSubtitleText == null)
-        {
-            Debug.LogError("UI ERROR: radioSubtitleText is NOT assigned in the Inspector!");
-            return;
-        }
-
-        // 1. Update the text
-        radioSubtitleText.text = text;
-
-        // 2. Force it ON
-        radioSubtitleText.gameObject.SetActive(text != "");
-
-        // 3. The "Ghost" Checks (Look at your Console for these)
-        if (radioSubtitleText.color.a < 0.1f)
-            Debug.LogWarning("UI WARNING: Your text color alpha is 0 (Transparent)!");
-
-        if (radioSubtitleText.canvasRenderer.GetAlpha() < 0.1f)
-            Debug.LogWarning("UI WARNING: A CanvasGroup or something else is making this invisible!");
-
-        if (radioSubtitleText.transform.localScale == Vector3.zero)
-            Debug.LogWarning("UI WARNING: The scale of your text is (0,0,0)!");
-
-        // 4. Panel Logic (Safe check)
-        if (radioSubtitlePanel != null)
-        {
-            radioSubtitlePanel.SetActive(text != "");
-        }
+        if (radioSubtitleText != null) radioSubtitleText.text = text;
+        if (radioSubtitlePanel != null) radioSubtitlePanel.SetActive(text != "");
     }
     void Awake() { Instance = this; }
 
@@ -63,10 +38,29 @@ public class UIManager : MonoBehaviour
 
     public void ShowTopHint(string message)
     {
-        topLeftText.text = message;
-        if (topLeftPanel != null) topLeftPanel.SetActive(true);
+        if (topLeftText != null)
+        {
+            topLeftText.text = message;
+            bool hasText = !string.IsNullOrEmpty(message);
+            topLeftText.gameObject.SetActive(hasText);
+            if (topLeftPanel != null) topLeftPanel.SetActive(hasText);
+        }
     }
+    public void ToggleTopHint(string message)
+    {
+        bool isCurrentlyShowingSameMessage = topLeftPanel != null &&
+                                              topLeftPanel.activeSelf &&
+                                              topLeftText.text == message;
 
+        if (isCurrentlyShowingSameMessage)
+        {
+            ClearTopHint();
+        }
+        else
+        {
+            ShowTopHint(message);
+        }
+    }
     public void ClearTopHint()
     {
         topLeftText.text = "";

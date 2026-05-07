@@ -8336,7 +8336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6722085885383957590, guid: b561a39d41dc3f3459b1e6d4a1a85c7c, type: 3}
       propertyPath: m_Intensity
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -1269408579567330763, guid: b561a39d41dc3f3459b1e6d4a1a85c7c, type: 3}
       propertyPath: m_Layer
@@ -9121,11 +9121,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2009528905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1, y: -4.900032}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &1472749687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9156,7 +9156,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.89411765, g: 0.7176471, b: 0.21960784, a: 1}
+  m_fontColor: {r: 1, g: 0.9490196, b: 0.75686276, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9176,12 +9176,12 @@ MonoBehaviour:
   m_fontSize: 20
   m_fontSizeBase: 20
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -9324,7 +9324,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1548704035}
   - component: {fileID: 1548704034}
-  - component: {fileID: 1548704033}
+  - component: {fileID: 1548704036}
   m_Layer: 0
   m_Name: game_manager
   m_TagString: Untagged
@@ -9332,18 +9332,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1548704033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1548704032}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fcbf021284c0104995f874c239d5176, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LabFlowManager
 --- !u!114 &1548704034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9377,6 +9365,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1548704036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548704032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0105351d9b8210249a86bfde3f766eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LibraryFlowManager
+  radio: {fileID: 1929036445}
 --- !u!1 &1569715653
 GameObject:
   m_ObjectHideFlags: 0
@@ -11646,6 +11647,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3be0ad17c9cd48143bbb9f7994850e2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadioInteractable
+  hintBeforePower: "I was king before screens took the throne, Families gathered
+    to hear my tone. Drama, music, laughter I show\u2014 What am I from long ago?"
+  hintAfterPower: "Books on a shelf, cards in a deck, Without me, they\u2019d be
+    a total wreck. I put things in order, neat and smart\u2014 What simple action
+    plays this part?"
   radioSource: {fileID: 1929036444}
   soundOffIcon: {fileID: 821692942}
   subtitles:
@@ -12374,8 +12380,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 50}
+  m_AnchoredPosition: {x: 20, y: -20.000061}
+  m_SizeDelta: {x: 250, y: 175}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2009528906
 MonoBehaviour:
@@ -12390,7 +12396,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.07058824, g: 0.07058824, b: 0.05882353, a: 0.80784315}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.49019608}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

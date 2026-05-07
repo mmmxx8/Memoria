@@ -12,6 +12,11 @@ public class RadioInteractable : MonoBehaviour
         public string text;      // Subtitle text
     }
 
+    [Header("Hint Settings")]
+    public string hintBeforePower = "Objective: Find a way to listen to the recording.";
+    public string hintAfterPower = "Objective: Follow the instructions from the log.";
+
+    private bool hasBeenOpened = false;
 
     [Header("Audio & Icons")]
     public AudioSource radioSource;
@@ -46,17 +51,17 @@ public class RadioInteractable : MonoBehaviour
         {
             radioSource.Stop();
             if (soundOffIcon != null) soundOffIcon.SetActive(true);
-
-            // Added: Stop subtitles
             if (subtitleCoroutine != null) StopCoroutine(subtitleCoroutine);
             UIManager.Instance.SetRadioSubtitle("");
         }
         else
         {
+            if (!hasBeenOpened)
+            {
+                hasBeenOpened = true;
+            }
             radioSource.Play();
             if (soundOffIcon != null) soundOffIcon.SetActive(false);
-
-            // Added: Start subtitles
             if (subtitleCoroutine != null) StopCoroutine(subtitleCoroutine);
             subtitleCoroutine = StartCoroutine(SyncSubtitles());
         }
@@ -82,5 +87,9 @@ public class RadioInteractable : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
         }
         UIManager.Instance.SetRadioSubtitle("");
+    }
+    public string GetCurrentHint()
+    {
+        return hasBeenOpened ? hintAfterPower : hintBeforePower;
     }
 }
