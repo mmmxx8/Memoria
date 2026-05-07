@@ -1,10 +1,25 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System.Collections;
+
 
 public class RadioInteractable : MonoBehaviour
 {
+    [System.Serializable]
+    public class RadioSubtitleData
+    {
+        public float timestamp; // Time in seconds
+        public string text;      // Subtitle text
+    }
+
+
     [Header("Audio & Icons")]
     public AudioSource radioSource;
     public GameObject soundOffIcon;
+
+    [Header("Subtitles")]
+    public List<RadioSubtitleData> subtitles;
+    private Coroutine subtitleCoroutine;
 
     private InteractableItem hoverScript;
 
@@ -12,15 +27,17 @@ public class RadioInteractable : MonoBehaviour
     {
         hoverScript = GetComponent<InteractableItem>();
 
-        // Set initial state
         if (radioSource != null)
         {
+            // KEEPING YOUR LOGIC: check playOnAwake for icon state
             bool isOn = radioSource.playOnAwake;
             if (soundOffIcon != null) soundOffIcon.SetActive(!isOn);
+
+            // If it plays on awake, start subtitles immediately
+            if (isOn) subtitleCoroutine = StartCoroutine(SyncSubtitles());
         }
     }
 
-    // Called by InteractableItem.OnInteract()
     public void ToggleRadio()
     {
         if (radioSource == null || hoverScript == null) return;
@@ -29,11 +46,41 @@ public class RadioInteractable : MonoBehaviour
         {
             radioSource.Stop();
             if (soundOffIcon != null) soundOffIcon.SetActive(true);
+
+            // Added: Stop subtitles
+            if (subtitleCoroutine != null) StopCoroutine(subtitleCoroutine);
+            UIManager.Instance.SetRadioSubtitle("");
         }
         else
         {
             radioSource.Play();
             if (soundOffIcon != null) soundOffIcon.SetActive(false);
+
+            // Added: Start subtitles
+            if (subtitleCoroutine != null) StopCoroutine(subtitleCoroutine);
+            subtitleCoroutine = StartCoroutine(SyncSubtitles());
         }
+    }
+
+    IEnumerator SyncSubtitles()
+    {
+        while (radioSource.isPlaying)
+        {
+            float currentTime = radioSource.time;
+            string currentLine = "";
+
+            // Loop through subtitles to find the one that should show right now
+            foreach (var line in subtitles)
+            {
+                if (currentTime >= line.timestamp)
+                {
+                    currentLine = line.text;
+                }
+            }
+
+            UIManager.Instance.SetRadioSubtitle(currentLine);
+            yield return new WaitForSeconds(0.1f);
+        }
+        UIManager.Instance.SetRadioSubtitle("");
     }
 }
