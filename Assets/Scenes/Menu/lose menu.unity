@@ -269,7 +269,7 @@ GameObject:
   - component: {fileID: 192537387}
   - component: {fileID: 192537386}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: LoseMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

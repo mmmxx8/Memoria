@@ -3,7 +3,8 @@ using UnityEngine;
 public class DoctorAction : MonoBehaviour
 {
     public Transform tableTarget;
-    public Transform playerTarget;
+    // public Transform playerTarget; // Keep player target variable just in case
+    public Transform returnTarget;
     public float walkSpeed = 1.5f;
 
     private Animator anim;
@@ -38,10 +39,10 @@ public class DoctorAction : MonoBehaviour
                 StopWalkingAndInteract();
             }
         }
-        else if (lookAtPlayer && playerTarget != null)
-        {
-            RotateTowards(playerTarget.position);
-        }
+        // else if (lookAtPlayer && playerTarget != null) // Original player target logic
+        // {
+        //    RotateTowards(playerTarget.position);
+        // }
     }
 
     private void RotateTowards(Vector3 targetPos)
@@ -63,7 +64,8 @@ public class DoctorAction : MonoBehaviour
 
     public void StartWalkingToPlayer()
     {
-        currentTarget = playerTarget;
+        // currentTarget = playerTarget; // Old target reference
+        currentTarget = returnTarget; // New adjusted target reference
         isWalking = true;
         lookAtPlayer = false;
     }
@@ -72,7 +74,7 @@ public class DoctorAction : MonoBehaviour
 
     private void StopWalkingAndInteract()
     {
-        isWalking = false; 
+        isWalking = false;
 
         if (anim != null)
         {
@@ -82,7 +84,11 @@ public class DoctorAction : MonoBehaviour
             {
                 anim.SetTrigger("pickUp");
             }
-            else if (currentTarget == playerTarget)
+            // else if (currentTarget == playerTarget) // Original interaction logic
+            // {
+            //    LookAtPlayer();
+            // }
+            else if (currentTarget == returnTarget) // Added logic for return target
             {
                 LookAtPlayer();
             }

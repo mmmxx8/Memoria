@@ -1,19 +1,20 @@
 using UnityEngine;
-using UnityEngine.Video;
 using System.Collections;
-using UnityEngine.SceneManagement; 
+using UnityEngine.SceneManagement;
 
 public class PCCaseController : MonoBehaviour
 {
     [Header("End Game Sequence")]
     public Camera mainPlayerCamera;
     public Camera winCamera;
-    public VideoPlayer pcScreenVideo;
+
+    [Header("Screen Image Settings")]
+    public GameObject winImageCanvas; 
     public GameObject uiToHide;
 
     [Header("Animation Settings")]
     public float transitionSpeed = 1.5f;
-    public float videoDuration = 3f;
+    public float imageDuration = 7f;
 
     [Header("Menu Settings")]
     public string menuSceneName = "end game menu";
@@ -71,17 +72,16 @@ public class PCCaseController : MonoBehaviour
             winCamera.transform.rotation = targetRotation;
         }
 
-        if (pcScreenVideo != null)
+        if (winImageCanvas != null)
         {
-            pcScreenVideo.gameObject.SetActive(true);
-            pcScreenVideo.Play();
+            winImageCanvas.SetActive(true);
         }
 
-        yield return new WaitForSeconds(videoDuration);
+        yield return new WaitForSeconds(imageDuration);
 
-        if (pcScreenVideo != null)
+        if (winImageCanvas != null)
         {
-            pcScreenVideo.gameObject.SetActive(false);
+            winImageCanvas.SetActive(false);
         }
 
         if (mainPlayerCamera != null && winCamera != null)

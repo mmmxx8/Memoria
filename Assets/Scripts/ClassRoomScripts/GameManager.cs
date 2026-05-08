@@ -57,6 +57,9 @@ public class GameManager : MonoBehaviour
 
         if (zombie != null)
             zombie.SetActive(true);
+        int fails = PlayerPrefs.GetInt("ClassroomFails", 0) + 1;
+        PlayerPrefs.SetInt("ClassroomFails", fails);
+
         PlayerPrefs.SetInt("ClassroomStatus", -1); // -1 = Lose
         PlayerPrefs.Save();
         Cursor.lockState = CursorLockMode.None;

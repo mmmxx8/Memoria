@@ -6,9 +6,14 @@ public class SceneTransitionManager : MonoBehaviour
 {
     public static SceneTransitionManager Instance;
 
+    [Header("Bars Setup")]
     public RectTransform topBlackBar;
     public RectTransform bottomBlackBar;
     public float transitionSpeed = 1f;
+
+    [Header("Flashback Setup")]
+    public GameObject flashbackText;
+    public string doctorSceneName = "Operating RoomScene";
 
     void Awake()
     {
@@ -30,6 +35,8 @@ public class SceneTransitionManager : MonoBehaviour
 
     IEnumerator TransitionRoutine(string sceneName)
     {
+        if (flashbackText != null) flashbackText.SetActive(false);
+
         topBlackBar.sizeDelta = Vector2.zero;
         topBlackBar.anchoredPosition = Vector2.zero;
         bottomBlackBar.sizeDelta = Vector2.zero;
@@ -45,6 +52,13 @@ public class SceneTransitionManager : MonoBehaviour
             bottomBlackBar.anchorMax = new Vector2(1, Mathf.Lerp(0, 0.6f, t));
 
             yield return null;
+        }
+
+        if (sceneName == doctorSceneName && flashbackText != null)
+        {
+            flashbackText.SetActive(true);    
+            yield return new WaitForSeconds(1f);
+            flashbackText.SetActive(false);     
         }
 
         Application.backgroundLoadingPriority = ThreadPriority.High;

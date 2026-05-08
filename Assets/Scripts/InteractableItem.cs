@@ -33,6 +33,9 @@ public class InteractableItem : MonoBehaviour
     public Vector3 originalPosition;
     public Quaternion originalRotation;
 
+    [Header("Win Item Settings")] 
+    public GameObject winCanvas;
+
     void Awake()
     {
         if (isBook)

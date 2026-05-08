@@ -26,7 +26,7 @@ public class SafeController : MonoBehaviour
 
     private bool isUIActive = false;
     private bool isOpened = false;
-    private string correctPassword = "1234";
+    private string correctPassword = "2198";
 
     void Update()
     {

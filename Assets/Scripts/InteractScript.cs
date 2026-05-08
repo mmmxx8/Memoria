@@ -22,6 +22,17 @@ public class InteractionScript : MonoBehaviour
         cam = GetComponentInChildren<Camera>() ?? Camera.main;
         if (crosshair != null) crosshair.color = normalColor;
 
+        if (PlayerPrefs.GetInt("IsFreshGame", 0) == 1)
+        {
+            InteractableItem[] allItemsToReset = FindObjectsOfType<InteractableItem>(true);
+            foreach (InteractableItem item in allItemsToReset)
+            {
+                if (item.isSyringe) PlayerPrefs.SetInt(item.gameObject.name + "_Consumed", 0);
+            }
+            PlayerPrefs.SetInt("IsFreshGame", 0);
+            PlayerPrefs.Save();
+        }
+
         bool didFinishSurgery = PlayerPrefs.GetInt("SurgeryStatus", 0) == 1;
         int classroomStatus = PlayerPrefs.GetInt("ClassroomStatus", 0);
         bool didFinishLibrary = PlayerPrefs.GetInt("LibraryStatus", 0) == 1;
@@ -92,7 +103,12 @@ public class InteractionScript : MonoBehaviour
                             UIManager.Instance.ShowMessage("The last digit of the password is 4...");
 
                         PlayerPrefs.SetInt("LibraryStatus", 1);
-                        StartCoroutine(ReturnToLabAfterDelay(3f));
+                        if (item.winCanvas != null)
+                        {
+                            item.winCanvas.SetActive(true);
+                            Cursor.lockState = CursorLockMode.None;
+                            Cursor.visible = true;
+                        }
                         return;
                     }
                     else if (currentlyHeldBook != null && item.isBookSlot)
@@ -120,12 +136,23 @@ public class InteractionScript : MonoBehaviour
                             Cursor.visible = true;
                         }
                     }
-                    else if (!item.isPCCase) { item.OnInteract(); }
+                    else if (item.isSyringe)
+                    {
+                        HandleSyringe(item, hitObject);
+                    }
+                    else if (item.isSafe)
+                    {
+                        hitObject.GetComponent<SafeController>()?.OpenPasswordUI();
+                    }
+                    else if (item.isFlashDrive)
+                    {
+                        TakeFlashDrive(hitObject);
+                    }
+                    else if (!item.isPCCase)
+                    {
+                        item.OnInteract();
+                    }
                 }
-
-                if (Keyboard.current.iKey.wasPressedThisFrame && item.isSyringe) HandleSyringe(item, hitObject);
-                if (Keyboard.current.pKey.wasPressedThisFrame && item.isSafe) hitObject.GetComponent<SafeController>()?.OpenPasswordUI();
-                if (Keyboard.current.tKey.wasPressedThisFrame && item.isFlashDrive) TakeFlashDrive(hitObject);
             }
             else OnHoverExit();
         }

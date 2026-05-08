@@ -42,7 +42,7 @@ public class CutsceneDirector : MonoBehaviour
                 doctorScript.StartWalkingToTable();
             }
 
-            if (i == 3)
+            if (i == 2)
             {
                 doctorScript.StartWalkingToPlayer();
             }
