@@ -31,6 +31,8 @@ public class Timer : MonoBehaviour
 
     void Update()
     {
+        UpdateRed();
+
         if (!isRunning || GameManager.Instance.IsGameEnded()) return;
 
         if (timeRemaining > 0)
@@ -54,7 +56,6 @@ public class Timer : MonoBehaviour
             GameManager.Instance.LoseGame();
         }
 
-        UpdateRed();
     }
 
     void UpdateUI()

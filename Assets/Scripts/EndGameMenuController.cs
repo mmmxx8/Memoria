@@ -27,6 +27,9 @@ public class EndGameMenuController : MonoBehaviour
 
     public void GoToStartMenu()
     {
+        PlayerPrefs.DeleteKey("IsFreshGame");
+        PlayerPrefs.Save();
+
         Time.timeScale = 1f;
         AudioListener.pause = false;
 

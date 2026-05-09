@@ -5,8 +5,28 @@ public class StartMenuController : MonoBehaviour
 {
     public string mainGameScene = "First Scene";
 
-    public void StartGame()
+    [Header("UI Elements")]
+    public GameObject continueButton;
+
+    void Start()
     {
+        if (continueButton != null)
+        {
+            if (PlayerPrefs.HasKey("IsFreshGame"))
+            {
+                continueButton.SetActive(true);
+            }
+            else
+            {
+                continueButton.SetActive(false);
+            }
+        }
+    }
+
+    public void StartNewGame()
+    {
+        PlayerPrefs.DeleteAll();
+
         PlayerPrefs.SetInt("SurgeryStatus", 0);
         PlayerPrefs.SetInt("ClassroomStatus", 0);
         PlayerPrefs.SetInt("ClassroomFails", 0);
@@ -15,7 +35,19 @@ public class StartMenuController : MonoBehaviour
 
         PlayerPrefs.SetInt("IsFreshGame", 1);
         PlayerPrefs.Save();
+
         TempPlayerMove.hasSavedPosition = false;
+
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+
+        SceneManager.LoadScene(mainGameScene);
+    }
+
+    public void ContinueGame()
+    {
+        TempPlayerMove.hasSavedPosition = false; 
+
         Time.timeScale = 1f;
         AudioListener.pause = false;
 

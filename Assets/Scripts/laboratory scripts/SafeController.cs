@@ -10,6 +10,9 @@ public class SafeController : MonoBehaviour
     public TMP_InputField passwordInputField;
     public GameObject gameplayUI;
 
+    [Header("Player Settings")]
+    public MonoBehaviour playerMovementScript;
+
     [Header("Animation Settings")]
     public Transform knobBone;
     public Transform handleBone;
@@ -43,10 +46,15 @@ public class SafeController : MonoBehaviour
         isUIActive = true;
         safeUIPanel.SetActive(true);
         if (gameplayUI != null) gameplayUI.SetActive(false);
+
+        if (playerMovementScript != null) playerMovementScript.enabled = false;
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        passwordInputField.ActivateInputField();
+
         passwordInputField.text = "";
+        passwordInputField.Select();
+        passwordInputField.ActivateInputField();
     }
 
     public void CheckPassword()
@@ -59,15 +67,25 @@ public class SafeController : MonoBehaviour
         else
         {
             passwordInputField.text = "";
-            passwordInputField.ActivateInputField();
         }
     }
 
     public void CloseUI()
     {
+        StartCoroutine(CloseUIRoutine());
+    }
+
+    private IEnumerator CloseUIRoutine()
+    {
         isUIActive = false;
+
+        yield return null;
+
         safeUIPanel.SetActive(false);
         if (gameplayUI != null) gameplayUI.SetActive(true);
+
+        if (playerMovementScript != null) playerMovementScript.enabled = true;
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -80,11 +98,8 @@ public class SafeController : MonoBehaviour
             audioSource.PlayOneShot(openSound);
 
         yield return RotateBone(knobBone, new Vector3(0, 0, 360), 1f);
-
         yield return RotateBone(handleBone, new Vector3(0, 0, 90), 0.5f);
-
         yield return RotateBone(hingeBone, new Vector3(0, -90, 0), 1.2f);
-
 
         if (flashDriveCollider != null)
         {

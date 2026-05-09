@@ -12,6 +12,9 @@ public class InteractionScript : MonoBehaviour
     public Color normalColor = Color.blue;
     public Color hoverColor = Color.green;
 
+    [Header("UI To Hide")]
+    public GameObject hintCanvas;
+
     public static bool hasFlashDrive = false;
     private GameObject lastHoveredObject;
     private Camera cam;
@@ -143,6 +146,8 @@ public class InteractionScript : MonoBehaviour
                     else if (item.isSafe)
                     {
                         hitObject.GetComponent<SafeController>()?.OpenPasswordUI();
+                        Cursor.lockState = CursorLockMode.None;
+                        Cursor.visible = true;
                     }
                     else if (item.isFlashDrive)
                     {
@@ -211,6 +216,10 @@ public class InteractionScript : MonoBehaviour
 
         hitObject.SetActive(false);
         OnHoverExit();
+
+        if (hintCanvas != null) hintCanvas.SetActive(false);
+        if (LabFlowManager.Instance != null) LabFlowManager.Instance.PlayerPickedSyringe();
+
         FindObjectOfType<TempPlayerMove>()?.SavePlayerState();
 
         if (SceneTransitionManager.Instance != null)

@@ -123,6 +123,43 @@ public class PauseMenuController : MonoBehaviour
 
     public void QuitToMenu()
     {
+        string currentScene = SceneManager.GetActiveScene().name;
+
+        int classFails = PlayerPrefs.GetInt("ClassroomFails", 0);
+        int libFails = PlayerPrefs.GetInt("LibraryFails", 0);
+
+        if (currentScene == "First Scene")
+        {
+            TempPlayerMove playerMove = FindObjectOfType<TempPlayerMove>();
+            if (playerMove != null)
+            {
+                playerMove.SavePlayerState();
+            }
+            Debug.Log("Quit from Lab. Position saved. No fails added.");
+        }
+        else if (currentScene == "classroom")
+        {
+            classFails++;
+            PlayerPrefs.SetInt("ClassroomFails", classFails);
+            PlayerPrefs.SetInt("ClassroomStatus", -1);
+            Debug.Log("Classroom failed. Status set to -1");
+        }
+        else if (currentScene == "library scene")
+        {
+            libFails++;
+            PlayerPrefs.SetInt("LibraryFails", libFails);
+            PlayerPrefs.SetInt("LibraryStatus", -1);
+            Debug.Log("Library failed. Status set to -1");
+        }
+
+        if ((classFails + libFails) >= 2)
+        {
+            PlayerPrefs.DeleteKey("IsFreshGame");
+            Debug.Log("Game Over! Save deleted. Continue button will hide.");
+        }
+
+        PlayerPrefs.Save();
+
         Time.timeScale = 1f;
         AudioListener.pause = false;
         SceneManager.LoadScene("start game menu");
