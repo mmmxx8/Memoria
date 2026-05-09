@@ -26,6 +26,8 @@ public class SettingsManager : MonoBehaviour
 
         ApplyAudioSettings(savedVolume, isMuted);
         Screen.fullScreen = isFullscreen;
+
+        if (settingsPanel != null) settingsPanel.SetActive(false);
     }
 
     public void SetVolume(float volume)
@@ -74,13 +76,9 @@ public class SettingsManager : MonoBehaviour
         if (settingsPanel != null) settingsPanel.SetActive(false);
         PlayerPrefs.Save();
 
-        if (pauseMenuScript != null)
+        if (pauseMenuScript != null && pauseMenuScript.pauseCanvas != null)
         {
-            pauseMenuScript.Resume();
-        }
-        else
-        {
-            Time.timeScale = 1f;
+            pauseMenuScript.pauseCanvas.SetActive(true);
         }
     }
 }

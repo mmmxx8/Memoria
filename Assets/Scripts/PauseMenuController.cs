@@ -17,6 +17,9 @@ public class PauseMenuController : MonoBehaviour
     [Header("Player Settings")]
     public MonoBehaviour playerMovementScript;
 
+    [Header("Settings Reference")]
+    public SettingsManager settingsManager;
+
     private bool isPaused = false;
     private CursorLockMode previousLockState;
     private bool previousCursorVisibility;
@@ -41,6 +44,11 @@ public class PauseMenuController : MonoBehaviour
             if (LabFlowManager.isGameOver)
             {
                 QuitToMenu();
+                return;
+            }
+            if (settingsManager != null && settingsManager.settingsPanel.activeInHierarchy)
+            {
+                settingsManager.CloseSettings();
                 return;
             }
             bool isPuzzleOpen = false;

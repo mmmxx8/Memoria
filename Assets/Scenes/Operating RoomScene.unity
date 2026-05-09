@@ -4784,6 +4784,7 @@ MonoBehaviour:
   - {fileID: 1681664439}
   puzzleCanvases: []
   playerMovementScript: {fileID: 0}
+  settingsManager: {fileID: 739623689}
 --- !u!4 &1906048296
 Transform:
   m_ObjectHideFlags: 0

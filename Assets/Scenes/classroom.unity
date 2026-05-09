@@ -2723,6 +2723,7 @@ MonoBehaviour:
   - {fileID: 1811103606}
   - {fileID: 301123426}
   playerMovementScript: {fileID: 1493326785}
+  settingsManager: {fileID: 860881849}
 --- !u!4 &390436627
 Transform:
   m_ObjectHideFlags: 0
@@ -4995,7 +4996,7 @@ MonoBehaviour:
   settingsPanel: {fileID: 994375412}
   pauseMenuScript: {fileID: 390436626}
   volumeSlider: {fileID: 745456121}
-  muteToggle: {fileID: 0}
+  muteToggle: {fileID: 1852633970}
   fullscreenToggle: {fileID: 0}
 --- !u!4 &860881850
 Transform:
