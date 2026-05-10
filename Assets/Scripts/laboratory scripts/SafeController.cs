@@ -8,6 +8,7 @@ public class SafeController : MonoBehaviour
     [Header("UI References")]
     public GameObject safeUIPanel;
     public TMP_InputField passwordInputField;
+    // titles canvas
     public GameObject gameplayUI;
 
     [Header("Player Settings")]

@@ -20,6 +20,7 @@ public class SceneTransitionManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            // open target scene parallel with transition animation 
             DontDestroyOnLoad(gameObject);
         }
         else

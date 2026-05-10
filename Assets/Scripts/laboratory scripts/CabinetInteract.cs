@@ -11,8 +11,8 @@ public class CabinetInteract : MonoBehaviour
     public Transform rightHinge;
 
     [Header("Animation Settings")]
-    public float leftOpenAngle = -90f; // Change to 90f if it opens inwards
-    public float rightOpenAngle = 90f; // Change to -90f if it opens inwards
+    public float leftOpenAngle = -90f;
+    public float rightOpenAngle = 90f; 
     public float openSpeed = 4f;
 
     private bool isOpen = false;
@@ -41,12 +41,14 @@ public class CabinetInteract : MonoBehaviour
     {
         // Calculate the movement weight from 0 (closed) to 1 (open)
         float targetWeight = isOpen ? 1f : 0f;
+        // smooth animation (math.lerp)
         currentWeight = Mathf.Lerp(currentWeight, targetWeight, Time.deltaTime * openSpeed);
 
         // Rotate left door around the virtual hinge point
         if (leftDoor != null && leftHinge != null)
         {
             float currentAngle = leftOpenAngle * currentWeight;
+            // Quaternion.Euler to control rotation
             Quaternion rot = Quaternion.Euler(0, currentAngle, 0);
             leftDoor.position = leftHinge.position + rot * (leftInitialPos - leftHinge.position);
             leftDoor.rotation = rot * leftInitialRot;
